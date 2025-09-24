@@ -1,0 +1,125 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bring A Smile Charity Foundation</title>
+  <style>
+    body {font-family: Arial, sans-serif; margin:0; padding:0; background:#fafafa; line-height:1.8;}
+    header {background:linear-gradient(to right,#ff758c,#ff7eb3); color:#fff; text-align:center; padding:40px;}
+    header img {max-width:100px;}
+    nav {display:flex; justify-content:center; background:#333; flex-wrap:wrap;}
+    nav a {color:#fff; text-decoration:none; padding:14px 20px; display:block;}
+    nav a:hover {background:#ff758c;}
+    section {padding:50px 20px; max-width:900px; margin:auto; background:#fff; margin-top:20px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+    h2 {color:#ff4e70; text-align:center;}
+    .donate-options button {margin:10px; padding:14px 25px; border:none; border-radius:8px; background:#ff4e70; color:white; cursor:pointer; font-size:1em;}
+    .donate-options button:hover {background:#e63b5f;}
+    footer {background:#333; color:white; text-align:center; padding:20px; margin-top:30px;}
+    .hidden {display:none;}
+    input {padding:12px; width:100%; margin-top:10px; border:1px solid #ccc; border-radius:8px; font-size:1em;}
+    button.pay {margin-top:15px; padding:14px 25px; background:#ff4e70; border:none; color:white; font-size:1em; border-radius:8px; cursor:pointer;}
+    button.pay:hover {background:#e63b5f;}
+    .upi-box {background:#fff; padding:20px; border-radius:12px; display:inline-block; box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://i.ibb.co/LPvLVwz/logo.png" alt="Bring A Smile Logo">
+    <h1>Bring A Smile Charity Foundation</h1>
+    <p>"A Small Amount Can Change Lives"</p>
+  </header>
+
+  <nav>
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('about')">About</a>
+    <a href="#" onclick="showPage('donate')">Donate</a>
+    <a href="#" onclick="showPage('contact')">Contact</a>
+  </nav>
+
+  <!-- Home Page -->
+  <section id="home">
+    <h2>Welcome</h2>
+    <p>Every small amount can bring a smile. Join us in helping families, children, and also serving cows through Gau Sewa and feeding stray dogs.</p>
+    <p><strong>Our Transparency Promise:</strong> We guarantee to provide a <u>reel within 14 days</u> of your donation showing exactly how your contribution was used. Receipts can also be provided upon request (excluding 80G tax exemption).</p>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="hidden">
+    <h2>About Us</h2>
+    <p>We are dedicated to ending hunger and helping the needy. Our focus includes providing meals, groceries, education, Gau Sewa for cows, and food for stray dogs. Together, we can spread smiles and kindness.</p>
+  </section>
+
+  <!-- Donate Page -->
+  <section id="donate" class="hidden">
+    <h2>Choose Donation</h2>
+    <div class="donate-options">
+      <button onclick="openDonation(49)">₹49 - Sponsor a Meal</button>
+      <button onclick="openDonation(101)">₹101 - Small Support</button>
+      <button onclick="openDonation(501)">₹501 - Family Groceries</button>
+      <button onclick="openDonation(1100)">₹1100 - Sponsor Education</button>
+      <button onclick="openDonation(49)">₹49 - Food for Cow (Gau Sewa)</button>
+      <button onclick="openDonation(30)">₹30 - Dog Food</button>
+      <button onclick="openDonation()">Other Amount</button>
+    </div>
+  </section>
+
+  <!-- Donation Form -->
+  <section id="donationPage" class="hidden">
+    <h2>Complete Your Donation</h2>
+    <div class="recent">
+      <p><strong>Recent Donations:</strong></p>
+      <ul>
+        <li>Rohit donated ₹101</li>
+        <li>Meena donated ₹49</li>
+        <li>Anonymous donated ₹501</li>
+      </ul>
+    </div>
+    <label for="amount">Enter Donation Amount (₹):</label>
+    <input type="number" id="amount" placeholder="e.g. 49">
+    <button class="pay" onclick="goToUPI()">Pay Now</button>
+  </section>
+
+  <!-- UPI Page -->
+  <section id="upiPage" class="hidden" style="text-align:center;">
+    <h2>Donate via UPI</h2>
+    <div class="upi-box">
+      <p><strong>UPI ID:</strong> 8468979899@fam</p>
+      <p>After payment, kindly send a screenshot to our Instagram DM 
+        <a href="https://instagram.com/bringasmile7" target="_blank" style="color:#ff4e70; font-weight:bold;">@bringasmile7</a>.
+      </p>
+      <p>We will share a <strong>reel of your donation in action</strong> within 14 days for 100% transparency. Receipts are available on request.</p>
+      <p>Thank you for your support 💖</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="hidden">
+    <h2>Contact</h2>
+    <p>Email: bringasmilefoundation@gmail.com</p>
+    <p>Instagram: 
+      <a href="https://instagram.com/bringasmile7" target="_blank" style="color:#ff4e70; font-weight:bold;">@bringasmile7</a>
+    </p>
+  </section>
+
+  <footer>
+    <p>© 2025 Bring A Smile Charity Foundation</p>
+  </footer>
+
+  <script>
+    function showPage(id) {
+      document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+    }
+
+    function openDonation(amount) {
+      showPage('donationPage');
+      if (amount) document.getElementById("amount").value = amount;
+    }
+
+    function goToUPI() {
+      showPage('upiPage');
+    }
+  </script>
+</body>
+</html>
